@@ -6,14 +6,24 @@ Feature: XE Currency Tables
   Background:
     Given I am on the XE currency tables page
 
-  Scenario: Verify default page elements
+  Scenario: should display the default page elements correctly
     Then verify the "Select currency & date" form heading is visible
     And verify the default currency is "USD – US Dollar"
     And verify the default date is yesterday
     And verify the "Live Currency Rates" table heading is visible
     And verify the "Central Bank Rates" table heading is visible
 
-  Scenario Outline: Verify EUR exchange rate for <currencyCode> on <date>
+  Scenario: should navigate calendar using arrow buttons
+    When I open the date picker
+    Then verify the previous month button is enabled
+    And verify the next month button is disabled
+    When I click the previous month button
+    Then verify the calendar shows a different month
+    And verify both navigation buttons are enabled
+    When I click the next month button
+    Then verify the calendar shows the original month
+
+  Scenario Outline: should verify per EUR exchange rate for <currencyCode> on <date>
     When I select date "<date>"
     And I select currency "<currencyCode>"
     And I click the confirm button
@@ -25,13 +35,3 @@ Feature: XE Currency Tables
       | USD          | 2023-02-01 | 1.0918121631244302    |
       | GBP          | 2022-08-27 | 0.8494195776483949    |
       | USD          | 2022-08-27 | 0.996683310509376     |
-
-  Scenario: Navigate calendar using arrow buttons
-    When I open the date picker
-    Then verify the previous month button is enabled
-    And verify the next month button is disabled
-    When I click the previous month button
-    Then verify the calendar shows a different month
-    And verify both navigation buttons are enabled
-    When I click the next month button
-    Then verify the calendar shows the original month

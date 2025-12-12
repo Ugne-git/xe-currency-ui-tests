@@ -19,7 +19,7 @@ Automated testing framework for XE.com currency exchange rates using Playwright 
 1. Clone the repository
 ```bash
 git clone <repository-url>
-cd xe-playwright
+cd xe-playwright_bdd
 ```
 
 2. Install dependencies

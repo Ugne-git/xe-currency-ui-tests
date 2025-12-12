@@ -55,7 +55,7 @@ test.describe('XE Currency Tables', () => {
   ];
 
   for (const { code, name, date, expectedEURRate } of testData) {
-    test(`Verify EUR exchange rate for ${code} on ${date}`, async () => {
+    test(`should verify per EUR exchange rate for ${code}-${name} on ${date}`, async () => {
       await CurrencyTablesPage.selectDate(date);
       await CurrencyTablesPage.selectCurrency(code);
       await CurrencyTablesPage.clickConfirm();
